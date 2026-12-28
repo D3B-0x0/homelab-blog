@@ -16,20 +16,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
       <ul>
         <li>
-          <strong>Edge (Azure B2als, South Central India)</strong> — Coolify
-          4.7.13 managing Traefik v3.8: Let's Encrypt via TLS-ALPN-01, HTTP/3,
-          CrowdSec 1.8.3 with the AppSec WAF and nftables bouncer in front of
-          every app. DNS is DNS-only on Cloudflare.
+          <strong>Edge</strong> — a small Azure VM running Coolify, which
+          manages Traefik for TLS (Let's Encrypt via TLS-ALPN-01), HTTP/3,
+          and CrowdSec with the AppSec WAF and an nftables bouncer in front
+          of every app. DNS is DNS-only on Cloudflare under
+          <code>debsec.top</code>.
         </li>
         <li>
           <strong>Apps</strong> — SearXNG, Excalidraw, IT-Tools, Pocket-ID
-          (passkey OIDC) and Stirling-PDF, all deployed from a private Codeberg
-          repo through Coolify's GitOps pipeline. No uptime monitor yet.
+          (passkey OIDC) and Stirling-PDF, all deployed from a private
+          Codeberg repo through Coolify's GitOps pipeline. No uptime monitor
+          yet.
         </li>
         <li>
-          <strong>Access</strong> — key-only SSH over public IPv6 since the
-          laptop's NetBird client is off; the server-side NetBird mesh is still
-          up. No IPv4 SSH.
+          <strong>Access</strong> — key-only SSH, no password login.
         </li>
         <li>
           <strong>Backups</strong> — daily Pocket-ID volume backup to
@@ -37,16 +37,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           still on the list.
         </li>
         <li>
-          <strong>Recently</strong> — deleted the old VPS in November, rebuilt
-          from scratch on Azure in December; CrowdSec AppSec wired in;
-          Stirling-PDF default-credential incident fixed; switched to
-          TLS-ALPN-01 and reissued all six certificates.
-        </li>
-        <li>
-          <strong>Next</strong> — fix the Coolify volume-cleanup hazard, extend
-          backups, turn notifications on, try the forward-auth SSO idea in
-          front of the three apps with no login, sem 6 internship hunt,
-          Terraform, keep blogging the build.
+          <strong>Next</strong> — fix the Coolify volume-cleanup hazard,
+          extend backups and test a restore, turn notifications on, try the
+          forward-auth SSO idea in front of the three apps with no login,
+          sem 6 internship hunt, Terraform, keep blogging the build.
         </li>
       </ul>
     </div>

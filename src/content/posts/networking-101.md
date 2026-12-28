@@ -61,25 +61,25 @@ router "send traffic on port 443 to this specific device."
 
 ## 5. DNS: the internet's phone book
 
-DNS (Domain Name System) turns human-readable names like `blog.debnerd.in` into
+DNS (Domain Name System) turns human-readable names like `blog.debsec.top` into
 IP addresses like `203.0.113.5`.
 
-- You type `blog.debnerd.in` in your browser
+- You type `blog.debsec.top` in your browser
 - Your device asks a DNS server: "what's the IP for this name?"
 - The DNS server replies: `203.0.113.5`
 - Your device connects to that IP
 
-This is how `blog.debnerd.in` reaches your VPS — even though you never type
+This is how `blog.debsec.top` reaches your VPS — even though you never type
 the IP address directly.
 
 ## 6. Reverse proxy: the front desk for your server
 
 Only one service can listen on port 443 (HTTPS) per IP. But you want to run
-multiple websites: `vault.cloud.debnerd.in`, `searx.cloud.debnerd.in`, `git.cloud.debnerd.in`.
+multiple websites: `vault.cloud.debsec.top`, `searx.cloud.debsec.top`, `git.cloud.debsec.top`.
 
 A **reverse proxy** solves this:
 - Listens on port 443 for all incoming HTTPS traffic
-- Looks at the hostname (`vault.cloud.debnerd.in` vs `searx.cloud.debnerd.in`)
+- Looks at the hostname (`vault.cloud.debsec.top` vs `searx.cloud.debsec.top`)
 - Forwards the request to the correct backend service
 - Also handles HTTPS certificates automatically (with tools like Caddy)
 
@@ -97,9 +97,9 @@ there's no certbot or manual renewals needed.
 
 ## How these concepts fit together
 
-When you visit `https://vault.cloud.debnerd.in`:
+When you visit `https://vault.cloud.debsec.top`:
 
-1. DNS resolves `vault.cloud.debnerd.in` to your VPS's public IP (`203.0.113.5`)
+1. DNS resolves `vault.cloud.debsec.top` to your VPS's public IP (`203.0.113.5`)
 2. Your browser connects to `203.0.113.5:443` and starts TLS handshake
 3. The reverse proxy (listening on port 443) decrypts the traffic and sees the hostname
 4. It forwards the request to the Vaultwarden container (e.g. `vaultwarden:80`)

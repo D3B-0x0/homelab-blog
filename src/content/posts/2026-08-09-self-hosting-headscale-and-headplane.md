@@ -8,7 +8,7 @@ tags: [headscale, tailscale, vpn, selfhosting, homelab]
 ## Wait, isn't Tailscale already free?
 
 > **Replicate this if:** you have a VPS with Docker + a reverse proxy (see
-> [your first VPS](/posts/2026-08-29-your-first-vps-a-safe-baseline) first). You'll also want a Google account for OIDC login, or swap it for any OIDC provider. Replace `debnerd.in` with your domain throughout.
+> [your first VPS](/posts/2026-08-29-your-first-vps-a-safe-baseline) first). You'll also want a Google account for OIDC login, or swap it for any OIDC provider. Replace `debsec.top` with your domain throughout.
 
 For my setup? Mostly. But this project isn't about saving $5/month — it's about
 **who holds the keys to your network**. Tailscale's magic is that it builds a
@@ -17,11 +17,9 @@ device directly, with no central server in the data path. But the *control
 plane* — the part that authenticates devices and decides who can talk to whom —
 is a third-party SaaS by default.
 
-> **Update (Dec 2026):** I moved the network to Tailscale's cloud control
-> plane in September, then rebuilt the whole lab in December on Azure + Coolify
-> with NetBird (WireGuard) as the mesh on the VPS. Treat this post as a
-> historical build log, not my live setup. The concepts (control vs data plane,
-> OIDC allowlists, expiry footguns) all still apply.
+> **Update (Dec 2026):** this is a historical build log; I later moved off
+> self-hosted Headscale and the lab has since been rebuilt. The concepts
+> (control vs data plane, OIDC allowlists, expiry footguns) still apply.
 
 I got tired of relying on that third party for a network that carries my
 photos, my VPS, my phones and my family's devices. So I self-hosted the control
@@ -88,9 +86,9 @@ blog exists.
                      ┌─────────────────────────────────────────────┐
                      │                VPS (Debian 13)               │
                      │                                             │
-            Internet ──► Caddy ──► headscale.debnerd.in:8080   │
+            Internet ──► Caddy ──► headscale.debsec.top:8080   │
                      │      │                                      │
-                     │      └──────► console.debnerd.in:3050       │
+                     │      └──────► console.debsec.top:3050       │
                      │             (Headplane web UI)              │
                      │                                             │
                      │   Headscale (control plane)                 │
@@ -127,7 +125,7 @@ Key decisions:
 
 - A Linux server (I use a Debian 13 VPS) with Docker + Docker Compose.
 - A domain name with a DNS record pointing at your server. I use two hostnames
-  under `debnerd.in`: `headscale.debnerd.in` and `console.debnerd.in`.
+  under `debsec.top`: `headscale.debsec.top` and `console.debsec.top`.
 - A reverse proxy in front (Caddy / nginx) to terminate TLS — Headscale itself
   doesn't handle HTTPS here.
 - (Optional but recommended) Google Cloud project for OIDC login.
@@ -230,7 +228,7 @@ underscores. Both are documented in their respective READMEs.
 ## Step 4: headscale config.yaml
 
 ```yaml
-server_url: https://headscale.debnerd.in
+server_url: https://headscale.debsec.top
 listen_addr: 0.0.0.0:8080
 metrics_listen_addr: 127.0.0.1:9090
 grpc_listen_addr: 127.0.0.1:50443
@@ -264,7 +262,7 @@ node:
 
 dns:
   magic_dns: true
-  base_domain: ts.debnerd.in
+  base_domain: ts.debsec.top
   override_local_dns: true
   nameservers:
     global:
@@ -319,7 +317,7 @@ server:
   port: 3050
   cookie_secure: true
   cookie_max_age: 86400
-base_url: https://headscale.debnerd.in
+base_url: https://headscale.debsec.top
 headscale:
   url: http://headscale:8080
   config_path: /etc/headscale/config.yaml
@@ -332,7 +330,7 @@ oidc:
   default_role: admin
   profile_picture_source: oidc
   use_end_session: true
-  post_logout_redirect_uri: https://headscale.debnerd.in/admin/login?s=logout
+  post_logout_redirect_uri: https://headscale.debsec.top/admin/login?s=logout
   token_endpoint_auth_method: client_secret_post
   extra_params:
     prompt: select_account
@@ -351,9 +349,9 @@ silently and confuse you for an hour.
     (the emails you put in `allowed_users`).
 3. **Credentials → Create Credentials → OAuth client ID** → Web application.
 4. Authorized redirect URIs — Headscale uses `/oidc/callback`:
-    - `https://headscale.debnerd.in/oidc/callback`
+    - `https://headscale.debsec.top/oidc/callback`
     - Headplane uses `/admin/api/oidc/callback`:
-    - `https://headscale.debnerd.in/admin/api/oidc/callback`
+    - `https://headscale.debsec.top/admin/api/oidc/callback`
 5. Copy the client ID into both configs and the client secret into `.env`.
 
 ## Step 7: first boot
@@ -381,7 +379,7 @@ docker exec headscale headscale preauthkeys create --user you@gmail.com
 **Linux** (my Fedora laptop):
 
 ```bash
-sudo tailscale up --login-server https://headscale.debnerd.in
+sudo tailscale up --login-server https://headscale.debsec.top
 ```
 
 It prints an auth URL — open it, sign in with Google, done. The machine is now
@@ -389,19 +387,19 @@ a tailnet node at `100.99.0.1`.
 
 **iOS / Android**: in the official Tailscale app, tap the account menu and
 choose "Use an alternate login server" → enter
-`https://headscale.debnerd.in`.
+`https://headscale.debsec.top`.
 
 **Headless servers** (my Immich sidecar): use a pre-auth key:
 
 ```bash
-sudo tailscale up --login-server https://headscale.debnerd.in \
+sudo tailscale up --login-server https://headscale.debsec.top \
   --auth-key <preauth-key>
 ```
 
 ## Step 9: DNS and nameservers
 
-Headscale advertises MagicDNS to all clients: `base_domain: ts.debnerd.in`
-means my Immich server is `immich.ts.debnerd.in`, resolving to `100.99.0.5`.
+Headscale advertises MagicDNS to all clients: `base_domain: ts.debsec.top`
+means my Immich server is `immich.ts.debsec.top`, resolving to `100.99.0.5`.
 
 The `nameservers.global` list is what clients use to resolve *everything else*.
 My first entry is my own **AdGuard Home** on the tailnet — so every device
@@ -479,7 +477,7 @@ exposed publicly.
 ## Post-install: ACLs and admin
 
 With `policy.mode: database`, open
-`https://console.debnerd.in` (or wherever your headplane UI lives), sign in
+`https://console.debsec.top` (or wherever your headplane UI lives), sign in
 with Google, and you get the full dashboard: nodes, users, pre-auth keys,
 routes, and an ACL editor.
 

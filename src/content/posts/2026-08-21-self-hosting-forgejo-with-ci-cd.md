@@ -8,7 +8,7 @@ tags: [forgejo, git, ci-cd, docker, selfhosting, homelab]
 ## Why self-host a Git forge?
 
 > **Replicate this if:** you have a VPS with Docker + a reverse proxy (see
-> [your first VPS](/posts/2026-08-29-your-first-vps-a-safe-baseline) first). Swap `git.cloud.debnerd.in` for your own domain. Everything else is copy-paste.
+> [your first VPS](/posts/2026-08-29-your-first-vps-a-safe-baseline) first). Swap `git.cloud.debsec.top` for your own domain. Everything else is copy-paste.
 
 GitHub is great. But I wanted:
 
@@ -76,10 +76,10 @@ services:
       - FORGEJO__database__NAME=forgejo
       - FORGEJO__database__USER=forgejo
       - FORGEJO__database__PASSWD=${POSTGRES_PASSWORD}
-      - FORGEJO__server__ROOT_URL=https://git.cloud.debnerd.in
+      - FORGEJO__server__ROOT_URL=https://git.cloud.debsec.top
       - FORGEJO__server__HTTP_PORT=3000
-      - FORGEJO__server__DOMAIN=git.cloud.debnerd.in
-      - FORGEJO__server__SSH_DOMAIN=git.cloud.debnerd.in
+      - FORGEJO__server__DOMAIN=git.cloud.debsec.top
+      - FORGEJO__server__SSH_DOMAIN=git.cloud.debsec.top
       - FORGEJO__server__SSH_LISTEN_PORT=22
       - FORGEJO__server__SSH_PORT=2222
       # OIDC
@@ -167,8 +167,8 @@ cache:
 # Server URL must be the public address so git clones go through the proxy.
 server:
   connections:
-    git.cloud.debnerd.in:
-      url: https://git.cloud.debnerd.in
+    git.cloud.debsec.top:
+      url: https://git.cloud.debsec.top
 ```
 
 The runner labels map GitHub Actions runner names to actual Docker images.
@@ -188,7 +188,7 @@ When a workflow says `runs-on: ubuntu-latest`, Forgejo pulls
     docker compose up -d
     ```
 
-3. Visit `https://git.cloud.debnerd.in` — the first-run wizard creates your admin
+3. Visit `https://git.cloud.debsec.top` — the first-run wizard creates your admin
     account and configures the database.
 
 4. During setup, check:
@@ -270,14 +270,14 @@ In Forgejo: **Site Administration → Authentication → Add Authentication Sour
 1. Go to [console.cloud.google.com](https://console.cloud.google.com)
 2. Create a project → **APIs & Services → OAuth consent screen** → External
 3. **Credentials → Create OAuth client ID** → Web application
-4. Authorized redirect URI: `https://git.cloud.debnerd.in/user/oauth2/callback`
+4. Authorized redirect URI: `https://git.cloud.debsec.top/user/oauth2/callback`
 5. Copy Client ID + Secret into Forgejo
 
 ### GitHub OAuth
 
 1. Go to [github.com/settings/developers](https://github.com/settings/developers)
 2. **New OAuth App**
-3. Authorization callback URL: `https://git.cloud.debnerd.in/user/oauth2/callback`
+3. Authorization callback URL: `https://git.cloud.debsec.top/user/oauth2/callback`
 4. Copy Client ID + Client Secret into Forgejo
 
 ## Push mirroring to GitHub

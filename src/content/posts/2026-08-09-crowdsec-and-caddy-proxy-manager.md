@@ -7,17 +7,15 @@ tags: [caddy, crowdsec, reverseproxy, selfhosting, waf, security]
 
 > **Replicate this if:** you run a plain Caddy reverse proxy in Docker on a VPS
 > (see [your first VPS](/posts/2026-08-29-your-first-vps-a-safe-baseline) for
-> the floor). Swap `debnerd.in` for your own domain. The CrowdSec part is
+> the floor). Swap `debsec.top` for your own domain. The CrowdSec part is
 > native (systemd), not a container.
 >
-> **Update (Dec 2026):** this post describes my old stack (DigitalOcean VPS,
-> plain Caddy, headscale mesh). It has since been rebuilt twice; the live stack
-> is Azure + Coolify 4.7.13 + Traefik + CrowdSec 1.8.3 with the AppSec WAF (no
-> Pangolin, no Caddy). Same ideas — native engine, edge decisions, kernel-level
-> bans — different plumbing. See
-> [the new stack](/posts/2026-12-28-the-new-stack-coolify-gitops) and
+> **Update (Dec 2026):** this describes an earlier Caddy-based setup. The live
+> lab is now built around Coolify and Traefik with CrowdSec and its AppSec WAF;
+> see [the new stack](/posts/2026-12-28-the-new-stack-coolify-gitops) and
 > [CrowdSec AppSec in front of Coolify](/posts/2026-12-28-crowdsec-appsec-waf-in-front-of-coolify).
-> The pitfalls below still apply to any Caddy-based build.
+> Same ideas — native engine, edge decisions, kernel-level bans — different
+> plumbing. The pitfalls below still apply to any Caddy-based build.
 
 ## Why I moved past proxy UIs
 
@@ -43,10 +41,10 @@ The pattern: every proxy worked until it didn't. The winner was the tool with th
                      │               VPS (2GB, Debian 13)       │
                      │                                          │
                      │  caddy (plain, :443)        edge-net     │
-                     │   searx.debnerd.in  → searxng-core:8080  │
-                     │   tools.debnerd.in  → it-tools:8080      │
-                     │   vault.debnerd.in  → vaultwarden:80     │
-                     │   git.debnerd.in    → forgejo:3000       │
+                     │   searx.debsec.top  → searxng-core:8080  │
+                     │   tools.debsec.top  → it-tools:8080      │
+                     │   vault.debsec.top  → vaultwarden:80     │
+                     │   git.debsec.top    → forgejo:3000       │
                      │   (…other sites by container name)       │
                      │                                          │
                      │  CrowdSec (native, systemd)              │
@@ -131,7 +129,7 @@ Without `format json`, CrowdSec sees human-readable logs and the `caddy-logs` pa
     }
 }
 
-searx.debnerd.in {
+searx.debsec.top {
     import security_headers
     import logging
     encode zstd gzip
@@ -152,7 +150,7 @@ searx.debnerd.in {
     reverse_proxy searxng-core:8080
 }
 
-tools.debnerd.in {
+tools.debsec.top {
     import security_headers
     import logging
     encode zstd gzip
@@ -162,7 +160,7 @@ tools.debnerd.in {
     reverse_proxy it-tools:8080
 }
 
-vault.debnerd.in {
+vault.debsec.top {
     import security_headers
     import logging
     encode zstd gzip
@@ -173,16 +171,16 @@ vault.debnerd.in {
     reverse_proxy vaultwarden:80
 }
 
-headscale.debnerd.in {
+headscale.debsec.top {
     import security_headers
     import logging
-    @cors header Origin "https://console.debnerd.in"
-    header @cors Access-Control-Allow-Origin "https://console.debnerd.in"
+    @cors header Origin "https://console.debsec.top"
+    header @cors Access-Control-Allow-Origin "https://console.debsec.top"
     header @cors Access-Control-Allow-Methods "GET, POST, OPTIONS"
     header @cors Access-Control-Allow-Headers "Content-Type, Upgrade, Sec-WebSocket-Protocol"
     @preflight {
         method OPTIONS
-        header Origin "https://console.debnerd.in"
+        header Origin "https://console.debsec.top"
         header Access-Control-Request-Method *
     }
     respond @preflight 204
@@ -192,14 +190,14 @@ headscale.debnerd.in {
     @root {
         path /
     }
-    redir @root https://console.debnerd.in/admin/ 308
+    redir @root https://console.debsec.top/admin/ 308
     reverse_proxy headscale:8080 {
         header_up True-Client-IP {remote_host}
         header_up X-Real-IP {remote_host}
     }
 }
 
-console.debnerd.in {
+console.debsec.top {
     import security_headers
     import logging
     encode zstd gzip
@@ -213,7 +211,7 @@ console.debnerd.in {
     reverse_proxy headplane:3050
 }
 
-uptime.debnerd.in {
+uptime.debsec.top {
     import security_headers
     import logging
     encode zstd gzip
@@ -226,7 +224,7 @@ uptime.debnerd.in {
     }
 }
 
-git.debnerd.in {
+git.debsec.top {
     import security_headers
     import logging
     encode zstd gzip
@@ -243,14 +241,14 @@ git.debnerd.in {
     }
 }
 
-dash.debnerd.in {
+dash.debsec.top {
     import security_headers
     import logging
     encode zstd gzip
     reverse_proxy homepage:3000
 }
 
-beszel.debnerd.in {
+beszel.debsec.top {
     import security_headers
     import logging
     encode zstd gzip
@@ -264,8 +262,8 @@ Each site block imports `logging` (JSON to stdout) and `security_headers` (HSTS,
 
 CrowdSec on this box went through its own graveyard — containerized AppSec, containerized LAPI — all deleted. The current install is **native** (Debian packages, systemd), and it's the first one that survived:
 
-- **LAPI** — `crowdsec` 1.7.8, listening on `127.0.0.1:8090`
-- **Firewall bouncer** — `crowdsec-firewall-bouncer-nftables` 0.0.36. It writes an `nftables` table with drop rules backed by CrowdSec's blocklists (~30K CAPI entries) plus local decisions. Drops happen at the kernel, so banned IPs never reach Caddy.
+- **LAPI** — `crowdsec`, listening on `127.0.0.1:8090`
+- **Firewall bouncer** — `crowdsec-firewall-bouncer-nftables`. It writes an `nftables` table with drop rules backed by CrowdSec's blocklists (~30K CAPI entries) plus local decisions. Drops happen at the kernel, so banned IPs never reach Caddy.
 - **Log acquisition** — reads Caddy's container logs through the Docker API:
 
 ```yaml
@@ -315,7 +313,7 @@ In the docker acquisition config, the field is **`container_name:`**. If you use
 
 ### 5. Probing your own WAF bans your own IP
 
-Want to test that the WAF is live? Curl `https://searx.debnerd.in/.git/HEAD` from the VPS itself and CrowdSec bans **the VPS's own IPv6**. It's the AppSec virtual-patching rule doing exactly its job — on you. Delete with:
+Want to test that the WAF is live? Curl `https://searx.debsec.top/.git/HEAD` from the VPS itself and CrowdSec bans **the VPS's own IPv6**. It's the AppSec virtual-patching rule doing exactly its job — on you. Delete with:
 
 ```bash
 sudo cscli decisions delete -i <your-ipv6>

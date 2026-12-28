@@ -4,11 +4,9 @@ date: 2026-08-01
 tags: [crowdsec, searxng, selfhosting]
 ---
 
-> **Update (Dec 2026):** this is from the old VPS (DigitalOcean, plain Caddy,
-> CrowdSec 1.8.1, hand-edited SearXNG `settings.yml`). That box was deleted
-> and the lab rebuilt on Azure + Coolify + Traefik + CrowdSec 1.8.3; SearXNG
-> now runs with a custom image and AppSec is wired through the Traefik plugin.
-> See [the new stack](/posts/2026-12-28-the-new-stack-coolify-gitops) and
+> **Update (Dec 2026):** this is an archive of an earlier VPS. The lab has
+> since been rebuilt around Coolify, Traefik and CrowdSec; see
+> [the new stack](/posts/2026-12-28-the-new-stack-coolify-gitops) and
 > [CrowdSec AppSec in front of Coolify](/posts/2026-12-28-crowdsec-appsec-waf-in-front-of-coolify).
 > The debugging lessons and the datacenter-IP findings still hold.
 >

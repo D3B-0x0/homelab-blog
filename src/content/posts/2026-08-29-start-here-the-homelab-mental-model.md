@@ -40,13 +40,13 @@ ignore each other. This is why every guide here uses Docker.
 
 Only one thing can answer on the web's front door (port 443, HTTPS). But you
 have 10 services. A **reverse proxy** is the receptionist: "request for
-vault.cloud.debnerd.in? Send it to the Vaultwarden lunchbox. Request for
-searx.cloud.debnerd.in? Send it to SearXNG." It also handles HTTPS certificates for
+vault.cloud.debsec.top? Send it to the Vaultwarden lunchbox. Request for
+searx.cloud.debsec.top? Send it to SearXNG." It also handles HTTPS certificates for
 you. (Caddy and Nginx are the common ones.)
 
 ## 5. DNS is the phone book of the internet
 
-When you type `blog.debnerd.in`, DNS translates that name into an IP address.
+When you type `blog.debsec.top`, DNS translates that name into an IP address.
 To self-host a service on a nice name, you buy a domain (e.g. `yourname.in`)
 and point subdomains at your server's IP. Cloudflare is the popular free DNS
 host, and it also sits in front of your server as a protective CDN (that's the

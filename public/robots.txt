@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blog.debnerd.in/sitemap.xml
+Sitemap: https://blog.debsec.top/sitemap.xml

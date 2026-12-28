@@ -1,6 +1,6 @@
 # Cloudflare Worker config for homelab-blog (static Astro build).
 # Deploy with: npm run build && npx wrangler deploy
-# Custom domain (blog.debnerd.in) is attached in the dashboard, not here.
+# Custom domain (blog.debsec.top) is attached in the dashboard, not here.
 name = "homelab-blog"
 compatibility_date = "2026-09-01"
 
