@@ -10,10 +10,14 @@ tags: [caddy, crowdsec, reverseproxy, selfhosting, waf, security]
 > the floor). Swap `debnerd.in` for your own domain. The CrowdSec part is
 > native (systemd), not a container.
 >
-> **Update (Sep 2026):** this post describes my old stack (DigitalOcean VPS,
-> plain Caddy, headscale mesh). Today it's Azure + Pangolin/Traefik + Tailscale
-> cloud with CrowdSec 1.8.1 — same ideas, different plumbing. The pitfalls below
-> still apply to any Caddy-based build.
+> **Update (Dec 2026):** this post describes my old stack (DigitalOcean VPS,
+> plain Caddy, headscale mesh). It has since been rebuilt twice; the live stack
+> is Azure + Coolify 4.7.13 + Traefik + CrowdSec 1.8.3 with the AppSec WAF (no
+> Pangolin, no Caddy). Same ideas — native engine, edge decisions, kernel-level
+> bans — different plumbing. See
+> [the new stack](/posts/2026-12-28-the-new-stack-coolify-gitops) and
+> [CrowdSec AppSec in front of Coolify](/posts/2026-12-28-crowdsec-appsec-waf-in-front-of-coolify).
+> The pitfalls below still apply to any Caddy-based build.
 
 ## Why I moved past proxy UIs
 

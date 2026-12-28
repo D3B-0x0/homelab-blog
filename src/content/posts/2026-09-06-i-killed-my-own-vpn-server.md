@@ -5,6 +5,11 @@ date: 2026-09-06
 tags: [tailscale, headscale, vpn, selfhosting, homelab]
 ---
 
+> **Update (Dec 2026):** the lab was deleted and rebuilt from scratch in
+> November–December 2026 on Azure + Coolify; the mesh on the VPS is NetBird
+> now, not Tailscale cloud. This post is still my account of why I dropped
+> self-hosted Headscale, not a description of the current stack.
+
 For months, every device I own — laptop, VPS, phones, the photo server —
 joined a private mesh whose control plane lived on my VPS. I ran it myself:
 Headscale for coordination, Headplane for the web UI, Google login for auth,

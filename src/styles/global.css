@@ -244,6 +244,31 @@ html[data-theme="light"] #theme-toggle .moon {
   padding: 0.25rem 1rem;
   color: var(--ctp-subtext0);
 }
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--ctp-surface0);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.prose th {
+  color: var(--ctp-lavender);
+  font-weight: 600;
+  border-bottom-color: var(--ctp-surface1);
+  white-space: nowrap;
+}
+.prose tr:last-child td {
+  border-bottom: none;
+}
 .prose img {
   max-width: 100%;
   border-radius: 6px;

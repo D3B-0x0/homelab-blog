@@ -17,8 +17,9 @@ device directly, with no central server in the data path. But the *control
 plane* — the part that authenticates devices and decides who can talk to whom —
 is a third-party SaaS by default.
 
-> **Update (Sep 2026):** I've since moved my network to Tailscale's cloud
-> control plane (one less thing to maintain) — so treat this post as a
+> **Update (Dec 2026):** I moved the network to Tailscale's cloud control
+> plane in September, then rebuilt the whole lab in December on Azure + Coolify
+> with NetBird (WireGuard) as the mesh on the VPS. Treat this post as a
 > historical build log, not my live setup. The concepts (control vs data plane,
 > OIDC allowlists, expiry footguns) all still apply.
 

@@ -11,8 +11,9 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   <section class="intro">
     <p>
       I'm Deb — a BCA student learning cloud and SRE by running a small
-      homelab: a VPS + my laptop, joined by a private Tailscale. This is my
-      build log — what I did, what broke, and what I learned.
+      homelab: one VPS plus my laptop, usually joined by a private WireGuard
+      mesh (NetBird). This is my build log — what I did, what broke, and what
+      I learned.
     </p>
     <p class="intro-note">
       New here? Start with <a href="/posts/2026-08-29-start-here-the-homelab-mental-model">the homelab mental model</a>
