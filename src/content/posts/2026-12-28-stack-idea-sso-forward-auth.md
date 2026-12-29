@@ -3,6 +3,8 @@ title: "Stack idea: SSO in front of every app"
 description: "Some of my apps have no login at all. The plan: Traefik forwardAuth plus a lightweight OIDC proxy in front of them, with Pocket-ID as the passkey identity provider — and why a full identity platform is too heavy for a small VPS."
 date: 2026-12-28
 tags: [sso, pocket-id, oauth2-proxy, traefik, forwardauth, selfhosting, homelab]
+cover: "/images/posts/2026-12-28-stack-idea-sso-forward-auth.svg"
+coverAlt: "Illustration of one key-guarded door in front of several app doors"
 ---
 
 > **Status:** this is a design sketch, not something I've deployed yet.

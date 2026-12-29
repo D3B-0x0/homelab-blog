@@ -3,6 +3,8 @@ title: "The new stack: Coolify, GitOps, and five apps on a fresh VPS"
 description: "How I rebuilt my homelab around a GitOps pipeline: Coolify as the control plane, a private repo as the source of truth, Traefik at the edge, and the operating lessons that came with it."
 date: 2026-12-28
 tags: [coolify, gitops, docker, traefik, selfhosting, homelab]
+cover: "/images/posts/2026-12-28-the-new-stack-coolify-gitops.svg"
+coverAlt: "Illustration of a Git repository folder deploying packages into stacked app containers"
 ---
 
 I rebuilt my lab around one rule: **if a change is not in the repo, it is not

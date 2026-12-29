@@ -2,6 +2,8 @@
 title: "Fixing CrowdSec and SearXNG on a datacenter IP"
 date: 2026-08-01
 tags: [crowdsec, searxng, selfhosting]
+cover: "/images/posts/2026-08-01-fixing-crowdsec-and-searxng-on-a-datacenter-ip.svg"
+coverAlt: "Illustration of a magnifying glass over datacenter servers turning away robot visitors"
 ---
 
 > **Update (Dec 2026):** this is an archive of an earlier VPS. The lab has

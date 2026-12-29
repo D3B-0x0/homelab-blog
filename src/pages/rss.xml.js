@@ -6,7 +6,7 @@ export async function GET(context) {
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
   return rss({
-    title: 'debnerd — homelab log',
+    title: 'debsec — homelab log',
     description: 'Building a small homelab, documenting what broke and why.',
     site: context.site,
     items: posts.map((post) => ({

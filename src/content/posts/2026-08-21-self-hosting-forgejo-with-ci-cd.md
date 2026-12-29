@@ -3,6 +3,8 @@ title: "Self-hosting Forgejo with CI/CD"
 description: "A complete guide to deploying Forgejo with Docker-in-Docker Actions runners, OIDC login, and email — including every pitfall I hit."
 date: 2026-08-21
 tags: [forgejo, git, ci-cd, docker, selfhosting, homelab]
+cover: "/images/posts/2026-08-21-self-hosting-forgejo-with-ci-cd.svg"
+coverAlt: "Illustration of a Git branch flowing into gears and a conveyor delivering a package"
 ---
 
 ## Why self-host a Git forge?

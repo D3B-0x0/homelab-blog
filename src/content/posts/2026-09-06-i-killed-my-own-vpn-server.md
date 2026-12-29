@@ -3,6 +3,8 @@ title: "I killed my own VPN server"
 description: "I ran my own Tailscale control plane for months. Then I deleted it and went back to SaaS — and that was the right call."
 date: 2026-09-06
 tags: [tailscale, headscale, vpn, selfhosting, homelab]
+cover: "/images/posts/2026-09-06-i-killed-my-own-vpn-server.svg"
+coverAlt: "Illustration of scissors cutting a mesh network connection above a server"
 ---
 
 > **Update (Dec 2026):** the lab has since been rebuilt on Azure with Coolify.

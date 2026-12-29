@@ -5,39 +5,87 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+
+const searchableText = (post: (typeof posts)[number]): string =>
+  [post.data.title, post.data.description ?? '', post.data.tags.join(' ')]
+    .join(' ')
+    .toLowerCase();
 ---
 
-<BaseLayout title="debnerd — homelab log">
+<BaseLayout title="debsec — homelab log">
   <section class="intro">
     <p>
       I'm Deb — a BCA student learning cloud and SRE by running a small
-      homelab: one VPS plus my laptop. This is my build log — what I did,
+      homelab (one VPS + my laptop). This is my build log: what I did,
       what broke, and what I learned.
     </p>
     <p class="intro-note">
       New here? Start with <a href="/posts/2026-08-29-start-here-the-homelab-mental-model">the homelab mental model</a>
       (concepts, no commands) or <a href="/posts/2026-08-29-your-first-vps-a-safe-baseline">your first VPS: a safe baseline</a>
-      (a copy-paste first hour). The rest are build-along guides you can replicate.
+      (a copy-paste first hour).
     </p>
   </section>
 
-  <ul class="post-list">
+  <div class="files-bar">
+    <span class="files-bar__path"><span class="nf" aria-hidden="true">&#xEAF7;</span>~/blog/posts</span>
+    <span class="files-bar__count">{posts.length} posts</span>
+    <label class="files-bar__filter">
+      <span class="nf" aria-hidden="true">&#xEA6D;</span>
+      <span class="sr-only">Filter posts</span>
+      <input
+        id="post-filter"
+        type="search"
+        placeholder="Filter by title, tag…"
+        autocomplete="off"
+      />
+    </label>
+  </div>
+
+  <p id="filter-empty" class="filter-empty" hidden>No posts match that filter.</p>
+
+  <ul class="post-grid">
     {
       posts.map((post) => (
-        <li>
-          <span class="post-date">
-            {post.data.date.toISOString().slice(0, 10)}
-          </span>
-          <a class="post-title" href={`/posts/${post.id}`}>
-            {post.data.title}
+        <li data-search={searchableText(post)}>
+          <a class="post-card" href={`/posts/${post.id}`}>
+            {post.data.cover ? (
+              <img
+                class="post-card__thumb"
+                src={post.data.cover}
+                alt=""
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+            ) : (
+              <span class="post-card__thumb post-card__thumb--fallback" aria-hidden="true">
+                {post.data.title.slice(0, 2)}
+              </span>
+            )}
+            <span class="post-card__body">
+              <span class="post-card__title">{post.data.title}</span>
+              {post.data.description && (
+                <span class="post-card__desc">{post.data.description}</span>
+              )}
+              <span class="post-card__tags">
+                {post.data.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </span>
+              <span class="post-card__meta">
+                <span class="nf" aria-hidden="true">&#xEAB0;</span>
+                <time datetime={post.data.date.toISOString()}>
+                  {post.data.date.toISOString().slice(0, 10)}
+                </time>
+              </span>
+            </span>
           </a>
-          {
-            post.data.description && (
-              <p class="post-desc">{post.data.description}</p>
-            )
-          }
         </li>
       ))
     }
   </ul>
+
+  <script>
+    import '../scripts/post-filter';
+  </script>
 </BaseLayout>

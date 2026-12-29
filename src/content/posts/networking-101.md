@@ -3,6 +3,8 @@ title: "Networking 101 for self-hosters"
 description: "Networking basics for self-hosters: IPs, ports, public vs private (RFC1918), NAT, DNS, what a reverse proxy is, HTTPS/TLS in plain language."
 date: 2026-08-29
 tags: [beginner, networking, concepts]
+cover: "/images/posts/networking-101.svg"
+coverAlt: "Illustration of a router routing packets between devices"
 ---
 
 If you're new to self-hosting, networking concepts can feel like alphabet soup.

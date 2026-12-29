@@ -3,6 +3,8 @@ title: "Your first VPS: a safe baseline"
 description: "A copy-pasteable first hour on a fresh Linux server — non-root user, SSH keys, firewall, and Docker. The floor every other guide here stands on."
 date: 2026-08-29
 tags: [beginner, vps, linux, security, docker]
+cover: "/images/posts/2026-08-29-your-first-vps-a-safe-baseline.svg"
+coverAlt: "Illustration of a server hardened with a key, brick firewall, shield and checklist"
 ---
 
 This is the post I wish existed before I touched my first server. You just

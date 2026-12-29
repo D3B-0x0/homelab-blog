@@ -3,6 +3,8 @@ title: "Switching Traefik to TLS-ALPN-01 and reissuing every cert"
 description: "Why I moved Coolify's Traefik from HTTP-01 to TLS-ALPN-01, how the proxy flags live in Coolify's database, and how to force a clean certificate reissue without locking yourself out of the dashboard."
 date: 2026-12-28
 tags: [traefik, letsencrypt, tls, acme, coolify, selfhosting]
+cover: "/images/posts/2026-12-28-traefik-tls-alpn-01-and-cert-reissue.svg"
+coverAlt: "Illustration of two servers shaking hands over a TLS padlock and certificate"
 ---
 
 I switched my lab's edge from Let's Encrypt **HTTP-01** to **TLS-ALPN-01**,

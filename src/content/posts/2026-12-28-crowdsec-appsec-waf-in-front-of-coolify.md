@@ -3,6 +3,8 @@ title: "CrowdSec AppSec: a WAF in front of Coolify"
 description: "How I layered CrowdSec in front of Coolify's Traefik proxy: access-log driven decisions, edge bans and CAPTCHAs, kernel-level drops, and an in-band AppSec WAF — plus the trade-offs and gotchas."
 date: 2026-12-28
 tags: [crowdsec, waf, traefik, coolify, security, selfhosting]
+cover: "/images/posts/2026-12-28-crowdsec-appsec-waf-in-front-of-coolify.svg"
+coverAlt: "Illustration of a shield scanning incoming requests before they reach app containers"
 ---
 
 CrowdSec is the security layer around my small Coolify lab. It watches the

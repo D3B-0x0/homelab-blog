@@ -3,6 +3,8 @@ title: "Start here: the homelab mental model"
 description: "Before any commands — the 7 concepts that make every self-hosting guide on this blog make sense. Read this first."
 date: 2026-08-29
 tags: [beginner, concepts, homelab, selfhosting]
+cover: "/images/posts/2026-08-29-start-here-the-homelab-mental-model.svg"
+coverAlt: "Illustration of stacked layers forming a homelab mental model, with a compass"
 ---
 
 If you landed here wanting to self-host stuff but the other posts read like

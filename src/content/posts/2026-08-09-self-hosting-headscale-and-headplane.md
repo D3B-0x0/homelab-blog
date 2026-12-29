@@ -3,6 +3,8 @@ title: "Self-hosting Headscale + Headplane"
 description: "Run your own private Tailscale with Headscale and Headplane — a full guide, with a primer for newcomers."
 date: 2026-08-09
 tags: [headscale, tailscale, vpn, selfhosting, homelab]
+cover: "/images/posts/2026-08-09-self-hosting-headscale-and-headplane.svg"
+coverAlt: "Illustration of a private mesh network of connected nodes"
 ---
 
 ## Wait, isn't Tailscale already free?

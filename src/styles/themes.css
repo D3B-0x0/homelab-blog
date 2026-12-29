@@ -1,0 +1,236 @@
+/* Semantic OKLCH tokens per palette x variant. Components use only these
+   variables; accent/muted shades are nudged where the official value
+   fails WCAG AA on its background. Bootstrap sets data-palette +
+   data-variant (resolved light/dark) on <html> before first paint. */
+html[data-palette="catppuccin"][data-variant="dark"] {
+  /* Catppuccin dark */
+  --bg: oklch(0.2429 0.0304 283.91);
+  --bg-deep: oklch(0.1828 0.0204 284.20);
+  --surface: oklch(0.3240 0.0319 281.98);
+  --surface-2: oklch(0.4037 0.0320 280.15);
+  --border: oklch(0.3240 0.0319 281.98);
+  --text: oklch(0.8787 0.0426 272.28);
+  --text-strong: oklch(0.8168 0.0403 272.86);
+  --muted: oklch(0.7510 0.0396 273.93);
+  --accent: oklch(0.7664 0.1113 259.88);
+  --accent-2: oklch(0.7871 0.1187 304.77);
+  --accent-3: oklch(0.8237 0.1015 52.63);
+  --code-bg: oklch(0.2155 0.0254 284.06);
+  --ring: var(--accent);
+  color-scheme: dark;
+}
+
+html[data-palette="catppuccin"][data-variant="light"] {
+  /* Catppuccin light */
+  --bg: oklch(0.9578 0.0058 264.53);
+  --bg-deep: oklch(0.9060 0.0117 264.51);
+  --surface: oklch(0.9335 0.0087 264.52);
+  --surface-2: oklch(0.8575 0.0145 268.48);
+  --border: oklch(0.8083 0.0174 271.20);
+  --text: oklch(0.4355 0.0430 279.33);
+  --text-strong: oklch(0.4920 0.0385 279.30);
+  --muted: oklch(0.5022 0.0367 279.16);
+  --accent: oklch(0.4765 0.1973 262.34);
+  --accent-2: oklch(0.5092 0.2416 296.93);
+  --accent-3: oklch(0.5395 0.1845 34.85);
+  --code-bg: oklch(0.9335 0.0087 264.52);
+  --ring: var(--accent);
+  color-scheme: light;
+}
+
+html[data-palette="rosepine"][data-variant="dark"] {
+  /* Rosé Pine dark */
+  --bg: oklch(0.2134 0.0255 291.13);
+  --bg-deep: oklch(0.1857 0.0223 292.42);
+  --surface: oklch(0.2413 0.0322 289.14);
+  --surface-2: oklch(0.2708 0.0423 289.23);
+  --border: oklch(0.3717 0.0358 291.10);
+  --text: oklch(0.9088 0.0299 289.97);
+  --text-strong: oklch(0.7760 0.0945 304.99);
+  --muted: oklch(0.6539 0.0444 291.23);
+  --accent: oklch(0.8219 0.0543 209.56);
+  --accent-2: oklch(0.7760 0.0945 304.99);
+  --accent-3: oklch(0.8429 0.1100 74.60);
+  --code-bg: oklch(0.2413 0.0322 289.14);
+  --ring: var(--accent);
+  color-scheme: dark;
+}
+
+html[data-palette="rosepine"][data-variant="light"] {
+  /* Rosé Pine light */
+  --bg: oklch(0.9699 0.0113 71.90);
+  --bg-deep: oklch(0.9381 0.0177 73.07);
+  --surface: oklch(0.9870 0.0107 76.60);
+  --surface-2: oklch(0.9381 0.0177 73.07);
+  --border: oklch(0.8920 0.0057 31.06);
+  --text: oklch(0.4597 0.0629 289.56);
+  --text-strong: oklch(0.4653 0.0625 210.32);
+  --muted: oklch(0.5179 0.0425 293.35);
+  --accent: oklch(0.4653 0.0625 210.32);
+  --accent-2: oklch(0.5058 0.0724 305.81);
+  --accent-3: oklch(0.5222 0.1145 3.07);
+  --code-bg: oklch(0.9870 0.0107 76.60);
+  --ring: var(--accent);
+  color-scheme: light;
+}
+
+html[data-palette="nord"][data-variant="dark"] {
+  /* Nord dark */
+  --bg: oklch(0.3244 0.0229 264.18);
+  --bg-deep: oklch(0.2804 0.0198 264.18);
+  --surface: oklch(0.3792 0.0290 266.47);
+  --surface-2: oklch(0.4157 0.0324 264.13);
+  --border: oklch(0.4523 0.0352 264.13);
+  --text: oklch(0.8993 0.0164 262.75);
+  --text-strong: oklch(0.9513 0.0074 260.73);
+  --muted: oklch(0.7887 0.0332 260.02);
+  --accent: oklch(0.7746 0.0622 217.47);
+  --accent-2: oklch(0.7965 0.0639 332.18);
+  --accent-3: oklch(0.8549 0.0892 84.09);
+  --code-bg: oklch(0.3792 0.0290 266.47);
+  --ring: var(--accent);
+  color-scheme: dark;
+}
+
+html[data-palette="nord"][data-variant="light"] {
+  /* Nord light */
+  --bg: oklch(0.9513 0.0074 260.73);
+  --bg-deep: oklch(0.8993 0.0164 262.75);
+  --surface: oklch(0.9330 0.0104 261.79);
+  --surface-2: oklch(0.8993 0.0164 262.75);
+  --border: oklch(0.8065 0.0242 264.43);
+  --text: oklch(0.3244 0.0229 264.18);
+  --text-strong: oklch(0.3792 0.0290 266.47);
+  --muted: oklch(0.4523 0.0352 264.13);
+  --accent: oklch(0.4616 0.0673 250.87);
+  --accent-2: oklch(0.4883 0.1077 319.40);
+  --accent-3: oklch(0.5049 0.1264 49.00);
+  --code-bg: oklch(0.9330 0.0104 261.79);
+  --ring: var(--accent);
+  color-scheme: light;
+}
+
+html[data-palette="gruvbox"][data-variant="dark"] {
+  /* Gruvbox dark */
+  --bg: oklch(0.2768 0.0000 89.88);
+  --bg-deep: oklch(0.2408 0.0049 219.67);
+  --surface: oklch(0.3441 0.0066 48.52);
+  --surface-2: oklch(0.4110 0.0115 51.87);
+  --border: oklch(0.4110 0.0115 51.87);
+  --text: oklch(0.8941 0.0566 89.24);
+  --text-strong: oklch(0.8255 0.0507 85.12);
+  --muted: oklch(0.7634 0.0374 79.61);
+  --accent: oklch(0.7391 0.0396 168.64);
+  --accent-2: oklch(0.7660 0.0832 0.68);
+  --accent-3: oklch(0.7311 0.1820 51.69);
+  --code-bg: oklch(0.3441 0.0066 48.52);
+  --ring: var(--accent);
+  color-scheme: dark;
+}
+
+html[data-palette="gruvbox"][data-variant="light"] {
+  /* Gruvbox light */
+  --bg: oklch(0.9555 0.0555 96.15);
+  --bg-deep: oklch(0.8941 0.0566 89.24);
+  --surface: oklch(0.9218 0.0566 92.88);
+  --surface-2: oklch(0.8941 0.0566 89.24);
+  --border: oklch(0.8255 0.0507 85.12);
+  --text: oklch(0.3441 0.0066 48.52);
+  --text-strong: oklch(0.4110 0.0115 51.87);
+  --muted: oklch(0.4818 0.0181 61.04);
+  --accent: oklch(0.4706 0.0816 215.81);
+  --accent-2: oklch(0.4893 0.1242 344.28);
+  --accent-3: oklch(0.5126 0.1616 39.30);
+  --code-bg: oklch(0.9218 0.0566 92.88);
+  --ring: var(--accent);
+  color-scheme: light;
+}
+
+html[data-palette="tokyonight"][data-variant="dark"] {
+  /* Tokyo Night dark */
+  --bg: oklch(0.2263 0.0214 280.49);
+  --bg-deep: oklch(0.2040 0.0158 284.91);
+  --surface: oklch(0.2819 0.0355 274.75);
+  --surface-2: oklch(0.3344 0.0433 273.07);
+  --border: oklch(0.4094 0.0546 274.27);
+  --text: oklch(0.8456 0.0611 274.76);
+  --text-strong: oklch(0.7666 0.0537 275.49);
+  --muted: oklch(0.7276 0.0609 273.09);
+  --accent: oklch(0.7190 0.1322 264.20);
+  --accent-2: oklch(0.7515 0.1344 299.50);
+  --accent-3: oklch(0.7870 0.1373 50.56);
+  --code-bg: oklch(0.2819 0.0355 274.75);
+  --ring: var(--accent);
+  color-scheme: dark;
+}
+
+html[data-palette="tokyonight"][data-variant="light"] {
+  /* Tokyo Night light */
+  --bg: oklch(0.9406 0.0096 273.35);
+  --bg-deep: oklch(0.8867 0.0210 274.01);
+  --surface: oklch(0.9114 0.0151 277.84);
+  --surface-2: oklch(0.8711 0.0197 273.21);
+  --border: oklch(0.7959 0.0313 277.48);
+  --text: oklch(0.3593 0.0513 273.18);
+  --text-strong: oklch(0.4700 0.1488 264.40);
+  --muted: oklch(0.4955 0.0682 274.37);
+  --accent: oklch(0.4758 0.1811 261.73);
+  --accent-2: oklch(0.5217 0.2113 296.89);
+  --accent-3: oklch(0.4878 0.1624 33.18);
+  --code-bg: oklch(0.9114 0.0151 277.84);
+  --ring: var(--accent);
+  color-scheme: light;
+}
+
+html[data-palette="solarized"][data-variant="dark"] {
+  /* Solarized dark */
+  --bg: oklch(0.2673 0.0486 219.82);
+  --bg-deep: oklch(0.2297 0.0424 222.01);
+  --surface: oklch(0.3092 0.0518 219.65);
+  --surface-2: oklch(0.3648 0.0627 224.74);
+  --border: oklch(0.3092 0.0518 219.65);
+  --text: oklch(0.6979 0.0159 196.79);
+  --text-strong: oklch(0.7515 0.0254 212.94);
+  --muted: oklch(0.6979 0.0159 196.79);
+  --accent: oklch(0.6870 0.1226 241.27);
+  --accent-2: oklch(0.7234 0.1606 356.46);
+  --accent-3: oklch(0.7319 0.1465 50.38);
+  --code-bg: oklch(0.3092 0.0518 219.65);
+  --ring: var(--accent);
+  color-scheme: dark;
+}
+
+html[data-palette="solarized"][data-variant="light"] {
+  /* Solarized light */
+  --bg: oklch(0.9735 0.0261 90.10);
+  --bg-deep: oklch(0.9306 0.0260 92.40);
+  --surface: oklch(0.9306 0.0260 92.40);
+  --surface-2: oklch(0.8887 0.0360 91.14);
+  --border: oklch(0.8472 0.0400 94.33);
+  --text: oklch(0.4656 0.0316 220.33);
+  --text-strong: oklch(0.3870 0.0287 220.46);
+  --muted: oklch(0.4656 0.0316 220.33);
+  --accent: oklch(0.5040 0.1281 245.46);
+  --accent-2: oklch(0.4918 0.1817 354.47);
+  --accent-3: oklch(0.5163 0.1674 36.95);
+  --code-bg: oklch(0.9306 0.0260 92.40);
+  --ring: var(--accent);
+  color-scheme: light;
+}
+
+:root {
+  --bg: oklch(0.2429 0.0304 283.91);
+  --bg-deep: oklch(0.1828 0.0204 284.20);
+  --surface: oklch(0.3240 0.0319 281.98);
+  --surface-2: oklch(0.4037 0.0320 280.15);
+  --border: oklch(0.3240 0.0319 281.98);
+  --text: oklch(0.8787 0.0426 272.28);
+  --text-strong: oklch(0.8168 0.0403 272.86);
+  --muted: oklch(0.7510 0.0396 273.93);
+  --accent: oklch(0.7664 0.1113 259.88);
+  --accent-2: oklch(0.7871 0.1187 304.77);
+  --accent-3: oklch(0.8237 0.1015 52.63);
+  --code-bg: oklch(0.2155 0.0254 284.06);
+  --ring: var(--accent);
+  color-scheme: dark;
+}

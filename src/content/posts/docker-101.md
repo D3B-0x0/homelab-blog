@@ -3,6 +3,8 @@ title: "Docker 101 for self-hosters"
 description: "Docker for self-hosters: images vs containers, compose, volumes, networks — plus a copy-paste run-your-first-container example."
 date: 2026-08-29
 tags: [beginner, docker, concepts]
+cover: "/images/posts/docker-101.svg"
+coverAlt: "Illustration of a whale carrying stacked shipping containers"
 ---
 
 If you've heard "just run it in Docker" but aren't sure what that means, this

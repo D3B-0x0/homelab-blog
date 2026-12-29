@@ -3,6 +3,8 @@ title: "CrowdSec + plain Caddy"
 description: "How I run a self-hosted WAF in front of a single plain Caddy container — native CrowdSec tailing Caddy's JSON logs via Docker acquisition, with the nftables bouncer dropping attackers at the kernel."
 date: 2026-08-09
 tags: [caddy, crowdsec, reverseproxy, selfhosting, waf, security]
+cover: "/images/posts/2026-08-09-crowdsec-and-caddy-proxy-manager.svg"
+coverAlt: "Illustration of requests funneling through a locked reverse proxy into a server"
 ---
 
 > **Replicate this if:** you run a plain Caddy reverse proxy in Docker on a VPS
